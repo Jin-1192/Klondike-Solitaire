@@ -1,0 +1,1621 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>クロンダイク - 世界のアソビ大全51風</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&display=swap');
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'M PLUS Rounded 1c', sans-serif;
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      color: #f8fafc;
+      background-color: #2c1a10;
+    }
+
+    /* torne / XMB風 グラデーション背景アニメーション */
+    @keyframes lobbyBgShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .lobby-backdrop {
+      background: linear-gradient(-45deg, #2b160a, #13462f, #4c2711, #19384a, #2f1a0d);
+      background-size: 320% 320%;
+      animation: lobbyBgShift 18s ease-in-out infinite;
+    }
+
+    /* torne風 シルクウェーブアニメーション */
+    @keyframes torneRibbonA {
+      0% { transform: translateX(-8%) translateY(0%) scaleY(1); }
+      50% { transform: translateX(6%) translateY(-4%) scaleY(1.12); }
+      100% { transform: translateX(-8%) translateY(0%) scaleY(1); }
+    }
+    @keyframes torneRibbonB {
+      0% { transform: translateX(7%) translateY(2%) scaleY(1.08); }
+      50% { transform: translateX(-7%) translateY(-3%) scaleY(0.92); }
+      100% { transform: translateX(7%) translateY(2%) scaleY(1.08); }
+    }
+    .torne-ribbon-a {
+      animation: torneRibbonA 16s ease-in-out infinite;
+    }
+    .torne-ribbon-b {
+      animation: torneRibbonB 21s ease-in-out infinite;
+    }
+
+    /* 背景の浮遊トランプアニメーション */
+    @keyframes floatCardDrift {
+      0% { transform: translateY(16px) rotate(var(--r-start, -12deg)); opacity: 0.2; }
+      50% { transform: translateY(-20px) rotate(var(--r-end, 10deg)); opacity: 0.38; }
+      100% { transform: translateY(16px) rotate(var(--r-start, -12deg)); opacity: 0.2; }
+    }
+    .floating-home-card {
+      animation: floatCardDrift 10s ease-in-out infinite;
+    }
+
+    /* 背景の浮遊トランプマーク（♠ ♥ ♦ ♣）アニメーション */
+    @keyframes floatSuitDrift {
+      0% { transform: translateY(22px) rotate(-10deg) scale(0.95); opacity: 0.16; }
+      50% { transform: translateY(-26px) rotate(12deg) scale(1.06); opacity: 0.34; }
+      100% { transform: translateY(22px) rotate(-10deg) scale(0.95); opacity: 0.16; }
+    }
+    .floating-suit-item {
+      animation: floatSuitDrift 8.5s ease-in-out infinite;
+    }
+
+    /* 高級木目調フレーム（アソビ大全風） */
+    .wood-frame {
+      background:
+        repeating-linear-gradient(
+          92deg,
+          rgba(255, 255, 255, 0.03) 0px,
+          rgba(255, 255, 255, 0.03) 2px,
+          transparent 2px,
+          transparent 8px
+        ),
+        linear-gradient(145deg, #6b3e21 0%, #4e2b14 45%, #3a1f0d 100%);
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.65),
+        inset 0 2px 3px rgba(255, 224, 178, 0.35),
+        inset 0 -3px 6px rgba(20, 10, 4, 0.75);
+    }
+
+    /* 深緑フェルトテーブル */
+    .felt-table {
+      background:
+        radial-gradient(circle at 50% 42%, #1d6b47 0%, #145235 60%, #0d3b25 100%);
+      box-shadow:
+        inset 0 0 36px rgba(0, 0, 0, 0.65),
+        0 0 0 2px rgba(251, 191, 36, 0.38);
+      position: relative;
+    }
+
+    /* 立体ボタン */
+    .btn-toy {
+      background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 60%, #d97706 100%);
+      color: #291503;
+      box-shadow:
+        0 5px 0 #92400e,
+        0 10px 20px rgba(0, 0, 0, 0.45),
+        inset 0 1px 1px rgba(255, 255, 255, 0.65);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+    }
+    .btn-toy:hover {
+      filter: brightness(1.06);
+    }
+    .btn-toy:active {
+      transform: translateY(3px);
+      box-shadow:
+        0 2px 0 #92400e,
+        0 5px 10px rgba(0, 0, 0, 0.45),
+        inset 0 1px 1px rgba(255, 255, 255, 0.65);
+    }
+
+    .btn-wood-sub {
+      background: linear-gradient(180deg, #78472a 0%, #58311b 100%);
+      color: #fef3c7;
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      box-shadow: 0 3px 0 #2e180c, 0 6px 12px rgba(0, 0, 0, 0.35);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+    }
+    .btn-wood-sub:hover {
+      filter: brightness(1.1);
+    }
+    .btn-wood-sub:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #2e180c;
+    }
+
+    /* トランプカードデザイン */
+    .playing-card {
+      border-radius: 9px;
+      background: linear-gradient(160deg, #ffffff 0%, #f8fafc 75%, #e2e8f0 100%);
+      border: 1.5px solid #cbd5e1;
+      box-shadow:
+        0 3px 6px rgba(0, 0, 0, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      position: relative;
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.14s ease;
+      cursor: pointer;
+    }
+
+    .playing-card.selected {
+      transform: translateY(-8px) scale(1.03);
+      box-shadow:
+        0 12px 22px rgba(251, 191, 36, 0.65),
+        0 0 0 3px #fbbf24;
+      z-index: 60 !important;
+    }
+
+    .playing-card.hint-glow {
+      box-shadow:
+        0 0 0 3px #34d399,
+        0 0 20px rgba(52, 211, 153, 0.85);
+      animation: hintPulse 0.9s ease-in-out infinite alternate;
+    }
+
+    @keyframes hintPulse {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.04) translateY(-4px); }
+    }
+
+    /* カード裏面 */
+    .card-back {
+      border-radius: 9px;
+      background: linear-gradient(135deg, #b91c1c 0%, #991b1b 50%, #7f1d1d 100%);
+      border: 2px solid #fef3c7;
+      box-shadow:
+        0 3px 6px rgba(0, 0, 0, 0.45),
+        inset 0 0 0 3px #991b1b,
+        inset 0 0 0 4.5px rgba(251, 191, 36, 0.65);
+      position: relative;
+      overflow: hidden;
+    }
+    .card-back::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border-radius: 5px;
+      background-image:
+        repeating-linear-gradient(45deg, rgba(254, 243, 199, 0.16) 0px, rgba(254, 243, 199, 0.16) 2px, transparent 2px, transparent 6px),
+        repeating-linear-gradient(-45deg, rgba(254, 243, 199, 0.16) 0px, rgba(254, 243, 199, 0.16) 2px, transparent 2px, transparent 6px);
+    }
+
+    /* スロット枠 */
+    .card-slot {
+      border-radius: 10px;
+      border: 2px dashed rgba(254, 243, 199, 0.28);
+      background: rgba(6, 28, 17, 0.38);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.35);
+      transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .card-slot.valid-drop {
+      border: 2px solid #fbbf24;
+      background: rgba(251, 191, 36, 0.16);
+      box-shadow: 0 0 16px rgba(251, 191, 36, 0.45), inset 0 0 10px rgba(251, 191, 36, 0.25);
+    }
+
+    /* 着地・めくり・勝利演出アニメーション */
+    @keyframes cardFlipIn {
+      0% { transform: scaleX(0.15) scaleY(1.06); }
+      100% { transform: scaleX(1) scaleY(1); }
+    }
+    .card-flip-anim {
+      animation: cardFlipIn 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes cardLand {
+      0% { transform: scale(1.09); }
+      60% { transform: scale(0.97); }
+      100% { transform: scale(1); }
+    }
+    .card-land-anim {
+      animation: cardLand 0.2s ease-out forwards;
+    }
+
+    @keyframes winCardDance {
+      0% { transform: translateY(0px) rotate(0deg); }
+      25% { transform: translateY(-14px) rotate(-4deg); }
+      75% { transform: translateY(-14px) rotate(4deg); }
+      100% { transform: translateY(0px) rotate(0deg); }
+    }
+    .win-dance {
+      animation: winCardDance 0.7s ease-in-out infinite;
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(720deg); opacity: 0.85; }
+    }
+    .confetti-piece {
+      position: fixed;
+      top: -20px;
+      pointer-events: none;
+      z-index: 120;
+      animation: confettiFall linear forwards;
+    }
+
+    /* ロード画面用カードスピンアニメーション */
+    @keyframes loadingCardFlip {
+      0% { transform: rotateY(0deg) scale(1); }
+      50% { transform: rotateY(180deg) scale(1.08); }
+      100% { transform: rotateY(360deg) scale(1); }
+    }
+    .loading-card-spin {
+      animation: loadingCardFlip 1.35s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="lobby-backdrop flex flex-col min-h-[100dvh] relative">
+
+  <!-- ==================== 背景エフェクトレイヤー（シルクウェーブ＆浮遊トランプ） ==================== -->
+  <div class="pointer-events-none fixed inset-0 overflow-hidden z-0">
+    <!-- シルクウェーブ1 -->
+    <svg class="torne-ribbon-a absolute -left-[15%] top-[18%] w-[130%] h-[42vh] opacity-35" viewBox="0 0 1440 320" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="torneGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.02" />
+          <stop offset="35%" stop-color="#fde68a" stop-opacity="0.24" />
+          <stop offset="70%" stop-color="#34d399" stop-opacity="0.18" />
+          <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.02" />
+        </linearGradient>
+      </defs>
+      <path fill="url(#torneGrad1)" d="M0,160 C320,60 540,260 880,150 C1140,65 1300,190 1440,130 L1440,210 C1260,265 1080,145 840,215 C520,305 280,120 0,210 Z"></path>
+    </svg>
+    <!-- シルクウェーブ2 -->
+    <svg class="torne-ribbon-b absolute -left-[15%] top-[46%] w-[130%] h-[38vh] opacity-30" viewBox="0 0 1440 320" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="torneGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.02" />
+          <stop offset="50%" stop-color="#bae6fd" stop-opacity="0.22" />
+          <stop offset="100%" stop-color="#fbbf24" stop-opacity="0.02" />
+        </linearGradient>
+      </defs>
+      <path fill="url(#torneGrad2)" d="M0,190 C360,270 640,80 980,180 C1200,240 1340,120 1440,165 L1440,220 C1300,185 1160,285 940,225 C610,135 340,310 0,230 Z"></path>
+    </svg>
+
+    <!-- 背景の浮遊トランプカード（4枚） -->
+    <div class="floating-home-card absolute left-[5%] top-[10%] w-10 h-14 rounded-lg bg-amber-50/90 border border-amber-300 shadow-lg flex flex-col items-center justify-center text-stone-900 font-black text-xs" style="--r-start:-16deg; --r-end:8deg;">
+      <span>♠A</span><span class="text-base">♠</span>
+    </div>
+    <div class="floating-home-card absolute right-[6%] top-[14%] w-10 h-14 rounded-lg bg-amber-50/90 border border-amber-300 shadow-lg flex flex-col items-center justify-center text-rose-600 font-black text-xs" style="--r-start:14deg; --r-end:-10deg; animation-delay:-2.5s;">
+      <span>♥K</span><span class="text-base">♥</span>
+    </div>
+    <div class="floating-home-card absolute left-[8%] bottom-[12%] w-10 h-14 rounded-lg bg-amber-50/90 border border-amber-300 shadow-lg flex flex-col items-center justify-center text-rose-600 font-black text-xs" style="--r-start:-10deg; --r-end:12deg; animation-delay:-4.2s;">
+      <span>♦Q</span><span class="text-base">♦</span>
+    </div>
+    <div class="floating-home-card absolute right-[8%] bottom-[14%] w-10 h-14 rounded-lg bg-amber-50/90 border border-amber-300 shadow-lg flex flex-col items-center justify-center text-stone-900 font-black text-xs" style="--r-start:12deg; --r-end:-12deg; animation-delay:-6s;">
+      <span>♣J</span><span class="text-base">♣</span>
+    </div>
+
+    <!-- 背景の浮遊トランプマーク（♠ ♥ ♦ ♣） -->
+    <div class="floating-suit-item absolute left-[16%] top-[24%] text-3xl sm:text-4xl font-black text-amber-200/70 drop-shadow" style="animation-delay:-1.2s;">♠</div>
+    <div class="floating-suit-item absolute right-[15%] top-[26%] text-3xl sm:text-4xl font-black text-rose-400/75 drop-shadow" style="animation-delay:-3.1s;">♥</div>
+    <div class="floating-suit-item absolute left-[18%] bottom-[26%] text-3xl sm:text-4xl font-black text-rose-300/75 drop-shadow" style="animation-delay:-5.0s;">♦</div>
+    <div class="floating-suit-item absolute right-[17%] bottom-[24%] text-3xl sm:text-4xl font-black text-emerald-200/70 drop-shadow" style="animation-delay:-6.8s;">♣</div>
+    <div class="floating-suit-item absolute left-[48%] top-[7%] text-2xl sm:text-3xl font-black text-amber-100/55 drop-shadow" style="animation-delay:-2.0s;">♠</div>
+    <div class="floating-suit-item absolute left-[46%] bottom-[7%] text-2xl sm:text-3xl font-black text-rose-300/60 drop-shadow" style="animation-delay:-4.4s;">♥</div>
+  </div>
+
+  <!-- ==================== 1. タイトル＆設定画面 ==================== -->
+  <div id="setup-screen" class="relative z-10 flex-1 flex items-center justify-center p-3 sm:p-6">
+    <div class="wood-frame rounded-3xl p-2.5 sm:p-3.5 max-w-lg w-full border-4 border-amber-900/80 shadow-2xl">
+      <div class="felt-table rounded-2xl p-5 sm:p-7 flex flex-col items-center text-center">
+
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-950/80 border border-amber-400/50 text-amber-200 text-xs font-extrabold tracking-wider mb-2 shadow">
+          <span>♠ ♥ ♦ ♣ SOLITAIRE ♠ ♥ ♦ ♣</span>
+        </div>
+
+        <!-- 扇状ミニカードアート -->
+        <div class="flex items-center justify-center -space-x-2 my-1">
+          <div class="w-11 h-15 rounded-lg bg-white text-stone-900 border border-stone-300 shadow-md flex flex-col items-center justify-center font-black text-xs -rotate-12 py-1">
+            <span>♠K</span><span class="text-base">♠</span>
+          </div>
+          <div class="w-11 h-15 rounded-lg bg-white text-rose-600 border border-stone-300 shadow-md flex flex-col items-center justify-center font-black text-xs -rotate-4 py-1">
+            <span>♥Q</span><span class="text-base">♥</span>
+          </div>
+          <div class="w-11 h-15 rounded-lg bg-white text-stone-900 border border-stone-300 shadow-md flex flex-col items-center justify-center font-black text-xs rotate-4 py-1">
+            <span>♣J</span><span class="text-base">♣</span>
+          </div>
+          <div class="w-11 h-15 rounded-lg bg-white text-rose-600 border border-stone-300 shadow-md flex flex-col items-center justify-center font-black text-xs rotate-12 py-1">
+            <span>♦A</span><span class="text-base">♦</span>
+          </div>
+        </div>
+
+        <h1 class="text-3xl sm:text-4xl font-black text-white drop-shadow-md mt-1 mb-1 tracking-tight">
+          クロンダイク
+        </h1>
+        <p class="text-xs sm:text-sm text-emerald-100/85 font-bold mb-4">
+          赤と黒を交互に並べて、AからKまで揃える定番ソリティア！
+        </p>
+
+        <!-- 設定ボックス -->
+        <div class="w-full bg-black/35 border border-amber-200/20 rounded-2xl p-4 space-y-3.5 text-left mb-4">
+
+          <!-- 山札めくり枚数設定 -->
+          <div>
+            <div class="text-xs font-extrabold text-amber-200 mb-1.5 flex items-center justify-between">
+              <span>🃏 山札のめくり枚数（難易度）</span>
+              <span id="draw-mode-desc" class="text-[11px] text-emerald-300">じっくり遊びやすい標準ルール</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" id="btn-draw-1" onclick="selectDrawCount(1)" class="py-2.5 px-3 rounded-xl font-extrabold text-sm border-2 border-amber-400 bg-amber-400/20 text-amber-100 shadow transition">
+                1枚めくり（ふつう）
+              </button>
+              <button type="button" id="btn-draw-3" onclick="selectDrawCount(3)" class="py-2.5 px-3 rounded-xl font-extrabold text-sm border-2 border-white/15 bg-white/5 text-stone-300 hover:bg-white/10 transition">
+                3枚めくり（むずかしい）
+              </button>
+            </div>
+          </div>
+
+          <!-- 便利アシスト設定 -->
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <label class="flex items-center justify-between bg-white/5 border border-white/10 rounded-xl px-3 py-2 cursor-pointer">
+              <span class="text-xs font-bold text-stone-100">🔊 効果音</span>
+              <input type="checkbox" id="opt-sound" checked class="w-4 h-4 accent-amber-400 cursor-pointer" />
+            </label>
+            <label class="flex items-center justify-between bg-white/5 border border-white/10 rounded-xl px-3 py-2 cursor-pointer">
+              <span class="text-xs font-bold text-stone-100">✨ 自動で組札へ送る</span>
+              <input type="checkbox" id="opt-auto-foundation" checked class="w-4 h-4 accent-amber-400 cursor-pointer" />
+            </label>
+          </div>
+
+          <!-- ハイスコア記録 -->
+          <div class="bg-amber-950/50 border border-amber-400/25 rounded-xl px-3.5 py-2.5 flex items-center justify-between text-xs">
+            <span class="font-bold text-amber-200">🏆 クリア回数 / 最速タイム</span>
+            <span id="best-record-label" class="font-black text-white">0回 / --:--</span>
+          </div>
+        </div>
+
+        <div class="w-full flex flex-col sm:flex-row gap-2.5">
+          <button type="button" onclick="openHelpModal()" class="btn-wood-sub py-3 px-4 rounded-2xl font-extrabold text-sm flex-1">
+            📖 ルール・操作方法
+          </button>
+          <button type="button" onclick="startNewGame()" class="btn-toy py-3.5 px-6 rounded-2xl font-black text-base sm:text-lg flex-[2]">
+            ▶ ゲームスタート！
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 2. メインゲーム画面 ==================== -->
+  <div id="game-screen" class="hidden relative z-10 flex-1 flex flex-col max-w-5xl w-full mx-auto p-2 sm:p-3.5">
+
+    <!-- 上部ヘッダーバー -->
+    <header class="wood-frame rounded-2xl px-3 py-2 mb-2.5 flex flex-wrap items-center justify-between gap-2 border-2 border-amber-900/80">
+      <div class="flex items-center gap-2 sm:gap-3">
+        <span class="text-sm sm:text-base font-black text-amber-200 tracking-tight">♠ クロンダイク</span>
+        <span id="header-mode-badge" class="px-2 py-0.5 rounded-full bg-amber-950/80 border border-amber-400/40 text-[11px] font-extrabold text-amber-200">
+          1枚めくり
+        </span>
+      </div>
+
+      <!-- スコア・手数・タイム -->
+      <div class="flex items-center gap-2 sm:gap-4 text-xs sm:text-sm font-extrabold">
+        <div class="bg-black/35 px-2.5 py-1 rounded-lg border border-white/10">
+          <span class="text-amber-300/80 text-[11px]">スコア</span>
+          <span id="stat-score" class="ml-1 text-white">0</span>
+        </div>
+        <div class="bg-black/35 px-2.5 py-1 rounded-lg border border-white/10">
+          <span class="text-amber-300/80 text-[11px]">手数</span>
+          <span id="stat-moves" class="ml-1 text-white">0</span>
+        </div>
+        <div class="bg-black/35 px-2.5 py-1 rounded-lg border border-white/10">
+          <span class="text-amber-300/80 text-[11px]">時間</span>
+          <span id="stat-time" class="ml-1 text-white font-mono">00:00</span>
+        </div>
+      </div>
+
+      <!-- 操作ボタン群 -->
+      <div class="flex items-center gap-1.5">
+        <button type="button" id="btn-undo" onclick="undoMove()" disabled class="btn-wood-sub disabled:opacity-40 disabled:pointer-events-none px-2.5 py-1.5 rounded-xl text-xs font-extrabold">
+          ↩ 戻す
+        </button>
+        <button type="button" onclick="showHint()" class="btn-wood-sub px-2.5 py-1.5 rounded-xl text-xs font-extrabold">
+          💡 ヒント
+        </button>
+        <button type="button" id="btn-sound-toggle" onclick="toggleSoundInGame()" class="btn-wood-sub px-2.5 py-1.5 rounded-xl text-xs font-extrabold" title="効果音切替">
+          🔊
+        </button>
+        <button type="button" onclick="confirmRestart()" class="btn-wood-sub px-2.5 py-1.5 rounded-xl text-xs font-extrabold">
+          🔄 やり直し
+        </button>
+        <button type="button" onclick="returnToTitle()" class="bg-rose-700 hover:bg-rose-600 text-white border border-rose-400/50 px-2.5 py-1.5 rounded-xl text-xs font-extrabold shadow">
+          やめる
+        </button>
+      </div>
+    </header>
+
+    <!-- メインフェルトプレイテーブル -->
+    <main id="play-board" class="wood-frame rounded-3xl p-2 sm:p-3 flex-1 flex flex-col border-4 border-amber-900/85">
+      <div class="felt-table rounded-2xl p-2.5 sm:p-4 flex-1 flex flex-col justify-between overflow-hidden">
+
+        <!-- 上段エリア：山札・めくり札（左） ＋ 4つの組札（右） -->
+        <div class="grid grid-cols-7 gap-1.5 sm:gap-3 items-start mb-3 sm:mb-4">
+
+          <!-- 1列目：山札 (Stock) -->
+          <div class="flex flex-col items-center">
+            <div id="stock-slot" onclick="drawFromStock()" class="card-slot w-full aspect-[2.5/3.5] max-w-[92px] flex items-center justify-center cursor-pointer relative">
+              <!-- JSで描画 -->
+            </div>
+            <span id="stock-count-label" class="text-[10px] sm:text-xs font-extrabold text-emerald-100/80 mt-1">山札 24</span>
+          </div>
+
+          <!-- 2列目：めくり札 (Waste) -->
+          <div class="flex flex-col items-center">
+            <div id="waste-slot" class="card-slot w-full aspect-[2.5/3.5] max-w-[92px] relative flex items-center justify-center">
+              <!-- JSで描画 -->
+            </div>
+            <span class="text-[10px] sm:text-xs font-extrabold text-emerald-100/60 mt-1">めくり札</span>
+          </div>
+
+          <!-- 3列目：スペーサー 兼 自動フィニッシュボタン -->
+          <div class="flex flex-col items-center justify-center h-full pt-2">
+            <button type="button" id="btn-auto-complete" onclick="runAutoComplete()" class="hidden btn-toy px-2 py-2 rounded-xl text-[11px] sm:text-xs font-black text-center leading-tight animate-bounce">
+              ✨ 自動で<br>揃える！
+            </button>
+          </div>
+
+          <!-- 4〜7列目：組札 4つ (Foundations: ♠ ♥ ♦ ♣) -->
+          <div class="flex flex-col items-center">
+            <div id="foundation-0" data-foundation="0" onclick="handleFoundationClick(0)" class="card-slot w-full aspect-[2.5/3.5] max-w-[92px] relative flex items-center justify-center cursor-pointer"></div>
+            <span class="text-[10px] sm:text-xs font-extrabold text-emerald-100/70 mt-1">♠ 組札</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <div id="foundation-1" data-foundation="1" onclick="handleFoundationClick(1)" class="card-slot w-full aspect-[2.5/3.5] max-w-[92px] relative flex items-center justify-center cursor-pointer"></div>
+            <span class="text-[10px] sm:text-xs font-extrabold text-rose-200/80 mt-1">♥ 組札</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <div id="foundation-2" data-foundation="2" onclick="handleFoundationClick(2)" class="card-slot w-full aspect-[2.5/3.5] max-w-[92px] relative flex items-center justify-center cursor-pointer"></div>
+            <span class="text-[10px] sm:text-xs font-extrabold text-rose-200/80 mt-1">♦ 組札</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <div id="foundation-3" data-foundation="3" onclick="handleFoundationClick(3)" class="card-slot w-full aspect-[2.5/3.5] max-w-[92px] relative flex items-center justify-center cursor-pointer"></div>
+            <span class="text-[10px] sm:text-xs font-extrabold text-emerald-100/70 mt-1">♣ 組札</span>
+          </div>
+        </div>
+
+        <!-- 下段エリア：7列の場札 (Tableau) -->
+        <div id="tableau-area" class="grid grid-cols-7 gap-1.5 sm:gap-3 flex-1 min-h-[290px] sm:min-h-[360px] items-start">
+          <div id="tableau-0" data-tableau="0" class="relative w-full h-full flex justify-center"></div>
+          <div id="tableau-1" data-tableau="1" class="relative w-full h-full flex justify-center"></div>
+          <div id="tableau-2" data-tableau="2" class="relative w-full h-full flex justify-center"></div>
+          <div id="tableau-3" data-tableau="3" class="relative w-full h-full flex justify-center"></div>
+          <div id="tableau-4" data-tableau="4" class="relative w-full h-full flex justify-center"></div>
+          <div id="tableau-5" data-tableau="5" class="relative w-full h-full flex justify-center"></div>
+          <div id="tableau-6" data-tableau="6" class="relative w-full h-full flex justify-center"></div>
+        </div>
+
+        <!-- 下部操作ガイドバー -->
+        <div id="status-guide-bar" class="mt-2 bg-black/35 border border-amber-200/20 rounded-xl px-3 py-1.5 text-center text-xs sm:text-sm font-bold text-amber-100">
+          カードをタップして選び、移動先をタップして移動できます。ダブルタップで組札へ自動移動！
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- 飛行カードエフェクト用オーバーレイ -->
+  <div id="fx-layer" class="fixed inset-0 pointer-events-none z-50"></div>
+
+  <!-- ==================== ロード画面オーバーレイ ==================== -->
+  <div id="loading-overlay" class="hidden fixed inset-0 z-50 lobby-backdrop flex items-center justify-center p-4">
+    <div class="wood-frame rounded-3xl p-2.5 sm:p-3 max-w-sm w-full border-4 border-amber-900/80 shadow-2xl">
+      <div class="felt-table rounded-2xl p-6 sm:p-7 flex flex-col items-center text-center">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-950/80 border border-amber-400/50 text-amber-200 text-[11px] font-extrabold tracking-wider mb-4">
+          <span>♠ ♥ ♦ ♣ NOW LOADING ♠ ♥ ♦ ♣</span>
+        </div>
+
+        <!-- スピナー＆回転トランプ -->
+        <div class="relative w-20 h-20 flex items-center justify-center mb-4">
+          <div class="absolute inset-0 rounded-full border-4 border-amber-300/25 border-t-amber-400 animate-spin"></div>
+          <div class="loading-card-spin w-10 h-14 rounded-lg bg-white border border-stone-300 shadow-lg flex flex-col items-center justify-center text-rose-600 font-black text-xs">
+            <span>♥A</span>
+            <span class="text-base leading-none">♥</span>
+          </div>
+        </div>
+
+        <h2 id="loading-title" class="text-lg sm:text-xl font-black text-white drop-shadow mb-1">
+          テーブルを準備しています...
+        </h2>
+        <p id="loading-subtitle" class="text-xs font-bold text-amber-200/90 mb-4">
+          52枚のトランプをシャッフル中
+        </p>
+
+        <!-- プログレスバー -->
+        <div class="w-full h-3 bg-black/45 rounded-full overflow-hidden border border-amber-300/30 p-0.5">
+          <div id="loading-progress-bar" class="h-full w-0 rounded-full bg-gradient-to-r from-amber-400 via-yellow-300 to-emerald-400 transition-all duration-150"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 3. ルール・操作説明モーダル ==================== -->
+  <div id="help-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="wood-frame rounded-3xl p-2.5 max-w-md w-full border-2 border-amber-500/50">
+      <div class="felt-table rounded-2xl p-5 text-left space-y-3">
+        <h2 class="text-xl font-black text-amber-200 flex items-center gap-2">
+          <span>📖</span> クロンダイクの遊び方
+        </h2>
+        <div class="space-y-2 text-xs sm:text-sm text-stone-100 leading-relaxed bg-black/35 p-3.5 rounded-xl border border-white/10">
+          <p><strong class="text-amber-300">① 目的：</strong>右上の4つの「組札」に、♠・♥・♦・♣それぞれのマークごとに <strong>A → 2 → 3 … → K</strong> の順番ですべて積み上げればクリアです。</p>
+          <p><strong class="text-amber-300">② 場札の並べ方：</strong>下の7列では、<strong>「赤（♥♦）と黒（♠♣）を交互」</strong>かつ<strong>「数字が1つずつ小さくなる順番（例：黒の8の上に赤の7）」</strong>で重ねられます。</p>
+          <p><strong class="text-amber-300">③ 空いた列：</strong>場札の列が空になった場所には、<strong>「K（キング）」</strong>（またはKを先頭にしたカードの束）だけを置けます。</p>
+          <p><strong class="text-amber-300">④ 操作のコツ：</strong>カードをタップして選択したあと、移動先の列や組札をタップすると移動できます。さらに<strong>カードをダブルタップ</strong>すると、置ける場所へ自動でスッと移動します！</p>
+        </div>
+        <button type="button" onclick="closeHelpModal()" class="btn-toy w-full py-3 rounded-xl font-black text-sm">
+          とじる
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 4. クリア祝福モーダル ==================== -->
+  <div id="win-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="wood-frame rounded-3xl p-3 max-w-md w-full border-4 border-amber-400">
+      <div class="felt-table rounded-2xl p-6 text-center space-y-4">
+        <div class="inline-block px-4 py-1 rounded-full bg-amber-400 text-amber-950 font-black text-xs tracking-wider shadow">
+          🎉 CONGRATULATIONS! 🎉
+        </div>
+        <h2 class="text-3xl font-black text-white drop-shadow">
+          クリアおめでとう！
+        </h2>
+        <div class="flex justify-center gap-2 py-1">
+          <div class="w-11 h-15 rounded-lg bg-white text-stone-900 font-black flex flex-col items-center justify-center shadow-lg win-dance py-1"><span>♠K</span><span>♠</span></div>
+          <div class="w-11 h-15 rounded-lg bg-white text-rose-600 font-black flex flex-col items-center justify-center shadow-lg win-dance py-1" style="animation-delay:0.15s"><span>♥K</span><span>♥</span></div>
+          <div class="w-11 h-15 rounded-lg bg-white text-rose-600 font-black flex flex-col items-center justify-center shadow-lg win-dance py-1" style="animation-delay:0.3s"><span>♦K</span><span>♦</span></div>
+          <div class="w-11 h-15 rounded-lg bg-white text-stone-900 font-black flex flex-col items-center justify-center shadow-lg win-dance py-1" style="animation-delay:0.45s"><span>♣K</span><span>♣</span></div>
+        </div>
+
+        <div class="bg-black/40 border border-amber-300/30 rounded-2xl p-4 grid grid-cols-3 gap-2 text-center">
+          <div>
+            <div class="text-[11px] text-amber-200 font-bold">最終スコア</div>
+            <div id="win-score" class="text-lg sm:text-xl font-black text-white">0</div>
+          </div>
+          <div>
+            <div class="text-[11px] text-amber-200 font-bold">クリアタイム</div>
+            <div id="win-time" class="text-lg sm:text-xl font-black text-white font-mono">00:00</div>
+          </div>
+          <div>
+            <div class="text-[11px] text-amber-200 font-bold">手数</div>
+            <div id="win-moves" class="text-lg sm:text-xl font-black text-white">0</div>
+          </div>
+        </div>
+
+        <div class="flex gap-2.5 pt-1">
+          <button type="button" onclick="returnToTitleFromWin()" class="btn-wood-sub flex-1 py-3 rounded-xl font-extrabold text-sm">
+            タイトルへ
+          </button>
+          <button type="button" onclick="playAgainFromWin()" class="btn-toy flex-[1.6] py-3 rounded-xl font-black text-base">
+            もう1回あそぶ！
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== Web Audio API 効果音エンジン ====================
+    const SoundFX = (() => {
+      let ctx = null;
+      let enabled = true;
+
+      function ensureCtx() {
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) ctx = new AudioCtx();
+        }
+        if (ctx && ctx.state === 'suspended') {
+          ctx.resume();
+        }
+      }
+
+      function setEnabled(val) {
+        enabled = val;
+      }
+
+      function isEnabled() {
+        return enabled;
+      }
+
+      function playCardSlide() {
+        if (!enabled) return;
+        ensureCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(320, now);
+        osc.frequency.exponentialRampToValueAtTime(140, now + 0.065);
+        gain.gain.setValueAtTime(0.14, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.075);
+      }
+
+      function playCardPlace() {
+        if (!enabled) return;
+        ensureCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(220, now);
+        osc.frequency.exponentialRampToValueAtTime(95, now + 0.08);
+        gain.gain.setValueAtTime(0.2, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.085);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.09);
+      }
+
+      function playFoundationChime(rank) {
+        if (!enabled) return;
+        ensureCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const baseFreq = 440 * Math.pow(1.059463, rank);
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(baseFreq, now);
+        osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.25, now + 0.14);
+        gain.gain.setValueAtTime(0.18, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.19);
+      }
+
+      function playError() {
+        if (!enabled) return;
+        ensureCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(150, now);
+        osc.frequency.linearRampToValueAtTime(115, now + 0.12);
+        gain.gain.setValueAtTime(0.1, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.14);
+      }
+
+      function playWinFanfare() {
+        if (!enabled) return;
+        ensureCtx();
+        if (!ctx) return;
+        const notes = [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50];
+        const times = [0, 0.11, 0.22, 0.34, 0.50, 0.64];
+        notes.forEach((freq, idx) => {
+          const t = ctx.currentTime + times[idx];
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, t);
+          gain.gain.setValueAtTime(0.2, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t);
+          osc.stop(t + 0.3);
+        });
+      }
+
+      return { setEnabled, isEnabled, playCardSlide, playCardPlace, playFoundationChime, playError, playWinFanfare };
+    })();
+
+    // ==================== 定数・状態管理 ====================
+    const SUITS = [
+      { id: 0, symbol: '♠', name: 'spade', color: 'black' },
+      { id: 1, symbol: '♥', name: 'heart', color: 'red' },
+      { id: 2, symbol: '♦', name: 'diamond', color: 'red' },
+      { id: 3, symbol: '♣', name: 'club', color: 'black' }
+    ];
+    const RANK_LABELS = ['', 'A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
+
+    let config = {
+      drawCount: 1,
+      autoFoundation: true
+    };
+
+    let state = {
+      stock: [],
+      waste: [],
+      foundations: [[], [], [], []],
+      tableau: [[], [], [], [], [], [], []],
+      selected: null, // { source: 'waste' | 'tableau' | 'foundation', col: number, index: number }
+      hintTarget: null,
+      history: [],
+      score: 0,
+      moves: 0,
+      seconds: 0,
+      timerId: null,
+      won: false,
+      autoCompleting: false
+    };
+
+    // ==================== 記録の読み込み・保存 ====================
+    function loadBestRecords() {
+      try {
+        const raw = localStorage.getItem('asobi_klondike_best');
+        if (!raw) return { wins: 0, bestSec: null };
+        return JSON.parse(raw);
+      } catch {
+        return { wins: 0, bestSec: null };
+      }
+    }
+
+    function saveWinRecord(seconds) {
+      const rec = loadBestRecords();
+      rec.wins = (rec.wins || 0) + 1;
+      if (rec.bestSec === null || seconds < rec.bestSec) {
+        rec.bestSec = seconds;
+      }
+      try {
+        localStorage.setItem('asobi_klondike_best', JSON.stringify(rec));
+      } catch {}
+      updateBestRecordDisplay();
+    }
+
+    function updateBestRecordDisplay() {
+      const rec = loadBestRecords();
+      const timeStr = rec.bestSec !== null ? formatTime(rec.bestSec) : '--:--';
+      document.getElementById('best-record-label').textContent = `${rec.wins || 0}回 / ${timeStr}`;
+    }
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    // ==================== タイトル設定操作 ====================
+    function selectDrawCount(count) {
+      config.drawCount = count;
+      const b1 = document.getElementById('btn-draw-1');
+      const b3 = document.getElementById('btn-draw-3');
+      const desc = document.getElementById('draw-mode-desc');
+      if (count === 1) {
+        b1.className = 'py-2.5 px-3 rounded-xl font-extrabold text-sm border-2 border-amber-400 bg-amber-400/20 text-amber-100 shadow transition';
+        b3.className = 'py-2.5 px-3 rounded-xl font-extrabold text-sm border-2 border-white/15 bg-white/5 text-stone-300 hover:bg-white/10 transition';
+        desc.textContent = 'じっくり遊びやすい標準ルール';
+      } else {
+        b3.className = 'py-2.5 px-3 rounded-xl font-extrabold text-sm border-2 border-amber-400 bg-amber-400/20 text-amber-100 shadow transition';
+        b1.className = 'py-2.5 px-3 rounded-xl font-extrabold text-sm border-2 border-white/15 bg-white/5 text-stone-300 hover:bg-white/10 transition';
+        desc.textContent = '山札を3枚ずつめくる本格ルール';
+      }
+      SoundFX.playCardSlide();
+    }
+
+    function openHelpModal() {
+      SoundFX.playCardSlide();
+      document.getElementById('help-modal').classList.remove('hidden');
+    }
+
+    function closeHelpModal() {
+      SoundFX.playCardSlide();
+      document.getElementById('help-modal').classList.add('hidden');
+    }
+
+    function toggleSoundInGame() {
+      const next = !SoundFX.isEnabled();
+      SoundFX.setEnabled(next);
+      document.getElementById('opt-sound').checked = next;
+      document.getElementById('btn-sound-toggle').textContent = next ? '🔊' : '🔇';
+      if (next) SoundFX.playCardSlide();
+    }
+
+    // ==================== ゲーム初期化 ====================
+    function createDeck() {
+      const deck = [];
+      let uid = 1;
+      for (let s = 0; s < 4; s++) {
+        for (let r = 1; r <= 13; r++) {
+          deck.push({
+            id: uid++,
+            suit: s,
+            rank: r,
+            faceUp: false
+          });
+        }
+      }
+      // フィッシャー–イェーツ シャッフル
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      return deck;
+    }
+
+    function startNewGame() {
+      SoundFX.setEnabled(document.getElementById('opt-sound').checked);
+      config.autoFoundation = document.getElementById('opt-auto-foundation').checked;
+      document.getElementById('btn-sound-toggle').textContent = SoundFX.isEnabled() ? '🔊' : '🔇';
+      document.getElementById('header-mode-badge').textContent = config.drawCount === 1 ? '1枚めくり' : '3枚めくり';
+
+      document.getElementById('setup-screen').classList.add('hidden');
+      document.getElementById('win-modal').classList.add('hidden');
+
+      showLoadingScreen(
+        'テーブルを準備しています...',
+        `${config.drawCount === 1 ? '1枚めくり（ふつう）' : '3枚めくり（むずかしい）'} でシャッフル中`,
+        () => {
+          document.getElementById('game-screen').classList.remove('hidden');
+          initRoundState();
+        }
+      );
+    }
+
+    function showLoadingScreen(title, subtitle, onComplete) {
+      const overlay = document.getElementById('loading-overlay');
+      const titleEl = document.getElementById('loading-title');
+      const subEl = document.getElementById('loading-subtitle');
+      const barEl = document.getElementById('loading-progress-bar');
+
+      titleEl.textContent = title;
+      subEl.textContent = subtitle;
+      barEl.style.width = '0%';
+      overlay.classList.remove('hidden');
+      SoundFX.playCardSlide();
+
+      let progress = 0;
+      const stepTimer = setInterval(() => {
+        progress += 14 + Math.floor(Math.random() * 14);
+        if (progress >= 100) {
+          progress = 100;
+          barEl.style.width = '100%';
+          clearInterval(stepTimer);
+          setTimeout(() => {
+            overlay.classList.add('hidden');
+            if (onComplete) onComplete();
+          }, 220);
+        } else {
+          barEl.style.width = `${progress}%`;
+        }
+      }, 110);
+    }
+
+    function initRoundState() {
+      if (state.timerId) clearInterval(state.timerId);
+
+      const deck = createDeck();
+      state.tableau = [[], [], [], [], [], [], []];
+      for (let col = 0; col < 7; col++) {
+        for (let row = 0; row <= col; row++) {
+          const card = deck.pop();
+          card.faceUp = (row === col);
+          state.tableau[col].push(card);
+        }
+      }
+
+      state.stock = deck;
+      state.waste = [];
+      state.foundations = [[], [], [], []];
+      state.selected = null;
+      state.hintTarget = null;
+      state.history = [];
+      state.score = 0;
+      state.moves = 0;
+      state.seconds = 0;
+      state.won = false;
+      state.autoCompleting = false;
+
+      document.getElementById('btn-auto-complete').classList.add('hidden');
+      updateStatusGuide('カードをタップして選び、移動先をタップして移動できます。ダブルタップで組札へ自動移動！');
+
+      state.timerId = setInterval(() => {
+        if (!state.won) {
+          state.seconds++;
+          document.getElementById('stat-time').textContent = formatTime(state.seconds);
+        }
+      }, 1000);
+
+      SoundFX.playCardSlide();
+      renderAll();
+    }
+
+    function confirmRestart() {
+      if (state.autoCompleting) return;
+      initRoundState();
+    }
+
+    function returnToTitle() {
+      if (state.timerId) clearInterval(state.timerId);
+      state.autoCompleting = false;
+      document.getElementById('game-screen').classList.add('hidden');
+      document.getElementById('win-modal').classList.add('hidden');
+      document.getElementById('setup-screen').classList.remove('hidden');
+      updateBestRecordDisplay();
+    }
+
+    function returnToTitleFromWin() {
+      returnToTitle();
+    }
+
+    function playAgainFromWin() {
+      document.getElementById('win-modal').classList.add('hidden');
+      initRoundState();
+    }
+
+    // ==================== 履歴（アンドゥ）管理 ====================
+    function pushHistory() {
+      const snapshot = {
+        stock: state.stock.map(c => ({ ...c })),
+        waste: state.waste.map(c => ({ ...c })),
+        foundations: state.foundations.map(f => f.map(c => ({ ...c }))),
+        tableau: state.tableau.map(col => col.map(c => ({ ...c }))),
+        score: state.score,
+        moves: state.moves
+      };
+      state.history.push(snapshot);
+      if (state.history.length > 60) state.history.shift();
+    }
+
+    function undoMove() {
+      if (state.history.length === 0 || state.autoCompleting || state.won) return;
+      const prev = state.history.pop();
+      state.stock = prev.stock;
+      state.waste = prev.waste;
+      state.foundations = prev.foundations;
+      state.tableau = prev.tableau;
+      state.score = Math.max(0, prev.score - 5);
+      state.moves = prev.moves + 1;
+      state.selected = null;
+      state.hintTarget = null;
+      SoundFX.playCardSlide();
+      updateStatusGuide('1手戻しました。');
+      renderAll();
+    }
+
+    // ==================== ルール判定ロジック ====================
+    function canMoveToFoundation(card, fIdx) {
+      if (!card) return false;
+      const pile = state.foundations[fIdx];
+      if (card.suit !== fIdx) return false;
+      if (pile.length === 0) return card.rank === 1;
+      return pile[pile.length - 1].rank + 1 === card.rank;
+    }
+
+    function canMoveToTableau(card, colIdx) {
+      if (!card) return false;
+      const pile = state.tableau[colIdx];
+      if (pile.length === 0) {
+        return card.rank === 13; // 空列にはKのみ
+      }
+      const top = pile[pile.length - 1];
+      if (!top.faceUp) return false;
+      const diffColor = SUITS[card.suit].color !== SUITS[top.suit].color;
+      return diffColor && (top.rank - 1 === card.rank);
+    }
+
+    function getSelectedCards() {
+      if (!state.selected) return [];
+      const { source, col, index } = state.selected;
+      if (source === 'waste') {
+        return state.waste.length > 0 ? [state.waste[state.waste.length - 1]] : [];
+      }
+      if (source === 'foundation') {
+        const pile = state.foundations[col];
+        return pile.length > 0 ? [pile[pile.length - 1]] : [];
+      }
+      if (source === 'tableau') {
+        return state.tableau[col].slice(index);
+      }
+      return [];
+    }
+
+    // ==================== 山札めくり ====================
+    function drawFromStock() {
+      if (state.autoCompleting || state.won) return;
+      state.selected = null;
+      state.hintTarget = null;
+
+      if (state.stock.length === 0) {
+        if (state.waste.length === 0) {
+          SoundFX.playError();
+          return;
+        }
+        pushHistory();
+        while (state.waste.length > 0) {
+          const c = state.waste.pop();
+          c.faceUp = false;
+          state.stock.push(c);
+        }
+        state.moves++;
+        if (config.drawCount === 1) {
+          state.score = Math.max(0, state.score - 20);
+        }
+        SoundFX.playCardSlide();
+        updateStatusGuide('めくり札を山札に戻しました。');
+        renderAll();
+        return;
+      }
+
+      pushHistory();
+      const count = Math.min(config.drawCount, state.stock.length);
+      for (let i = 0; i < count; i++) {
+        const c = state.stock.pop();
+        c.faceUp = true;
+        c.justFlipped = (i === count - 1);
+        state.waste.push(c);
+      }
+      state.moves++;
+      SoundFX.playCardSlide();
+      updateStatusGuide('山札をめくりました。');
+      renderAll();
+
+      setTimeout(() => {
+        state.waste.forEach(c => delete c.justFlipped);
+      }, 240);
+    }
+
+    // ==================== カード移動実行 ====================
+    function executeMove(from, to) {
+      const cards = [];
+      if (from.source === 'waste') {
+        cards.push(state.waste.pop());
+      } else if (from.source === 'foundation') {
+        cards.push(state.foundations[from.col].pop());
+      } else if (from.source === 'tableau') {
+        const spliced = state.tableau[from.col].splice(from.index);
+        cards.push(...spliced);
+      }
+
+      if (to.target === 'foundation') {
+        state.foundations[to.col].push(cards[0]);
+        state.score += 15;
+        SoundFX.playFoundationChime(cards[0].rank);
+      } else if (to.target === 'tableau') {
+        cards.forEach(c => { c.justLanded = true; });
+        state.tableau[to.col].push(...cards);
+        if (from.source === 'waste') state.score += 5;
+        if (from.source === 'foundation') state.score = Math.max(0, state.score - 15);
+        SoundFX.playCardPlace();
+      }
+
+      // 移動元の場札の一番上が裏向きなら表向きにする
+      if (from.source === 'tableau') {
+        const srcCol = state.tableau[from.col];
+        if (srcCol.length > 0 && !srcCol[srcCol.length - 1].faceUp) {
+          srcCol[srcCol.length - 1].faceUp = true;
+          srcCol[srcCol.length - 1].justFlipped = true;
+          state.score += 10;
+        }
+      }
+
+      state.moves++;
+      state.selected = null;
+      state.hintTarget = null;
+      renderAll();
+
+      setTimeout(() => {
+        state.tableau.forEach(col => col.forEach(c => {
+          delete c.justLanded;
+          delete c.justFlipped;
+        }));
+      }, 240);
+
+      checkGameProgress();
+    }
+
+    // ==================== クリック＆ダブルクリック操作 ====================
+    function handleCardClick(source, col, index, event) {
+      if (event) event.stopPropagation();
+      if (state.autoCompleting || state.won) return;
+
+      // すでに選択中のカードがある場合、移動先として判定
+      if (state.selected) {
+        // 同じカードを再タップしたら選択解除
+        if (state.selected.source === source && state.selected.col === col && state.selected.index === index) {
+          state.selected = null;
+          renderAll();
+          return;
+        }
+
+        const movingCards = getSelectedCards();
+        const leadCard = movingCards[0];
+
+        if (source === 'tableau' && canMoveToTableau(leadCard, col)) {
+          pushHistory();
+          executeMove(state.selected, { target: 'tableau', col });
+          return;
+        }
+        if (source === 'foundation' && movingCards.length === 1 && canMoveToFoundation(leadCard, col)) {
+          pushHistory();
+          executeMove(state.selected, { target: 'foundation', col });
+          return;
+        }
+      }
+
+      // 新しくカードを選択
+      if (source === 'waste') {
+        if (state.waste.length === 0) return;
+        state.selected = { source: 'waste', col: -1, index: state.waste.length - 1 };
+      } else if (source === 'foundation') {
+        if (state.foundations[col].length === 0) return;
+        state.selected = { source: 'foundation', col, index: state.foundations[col].length - 1 };
+      } else if (source === 'tableau') {
+        const card = state.tableau[col][index];
+        if (!card || !card.faceUp) return;
+        state.selected = { source: 'tableau', col, index };
+      }
+
+      state.hintTarget = null;
+      SoundFX.playCardSlide();
+      updateStatusGuide('移動先の列または組札をタップしてください（再タップで解除）');
+      renderAll();
+    }
+
+    function handleDoubleClick(source, col, index, event) {
+      if (event) event.stopPropagation();
+      if (state.autoCompleting || state.won) return;
+
+      let card = null;
+      let isTopSingle = false;
+
+      if (source === 'waste' && state.waste.length > 0) {
+        card = state.waste[state.waste.length - 1];
+        isTopSingle = true;
+      } else if (source === 'tableau') {
+        const pile = state.tableau[col];
+        card = pile[index];
+        if (!card || !card.faceUp) return;
+        isTopSingle = (index === pile.length - 1);
+      }
+
+      if (!card) return;
+
+      // 1. 単体ならまず組札へ送れるか確認
+      if (isTopSingle && canMoveToFoundation(card, card.suit)) {
+        pushHistory();
+        executeMove({ source, col, index }, { target: 'foundation', col: card.suit });
+        return;
+      }
+
+      // 2. 次に場札の置ける列（空列よりカードがある列を優先）へ自動移動
+      let targetCol = -1;
+      for (let c = 0; c < 7; c++) {
+        if (source === 'tableau' && c === col) continue;
+        if (state.tableau[c].length > 0 && canMoveToTableau(card, c)) {
+          targetCol = c;
+          break;
+        }
+      }
+      if (targetCol === -1) {
+        for (let c = 0; c < 7; c++) {
+          if (source === 'tableau' && c === col) continue;
+          if (state.tableau[c].length === 0 && canMoveToTableau(card, c)) {
+            targetCol = c;
+            break;
+          }
+        }
+      }
+
+      if (targetCol !== -1) {
+        pushHistory();
+        executeMove({ source, col, index }, { target: 'tableau', col: targetCol });
+      } else {
+        SoundFX.playError();
+      }
+    }
+
+    function handleFoundationClick(fIdx) {
+      if (state.autoCompleting || state.won) return;
+      if (!state.selected) {
+        if (state.foundations[fIdx].length > 0) {
+          handleCardClick('foundation', fIdx, state.foundations[fIdx].length - 1);
+        }
+        return;
+      }
+      const movingCards = getSelectedCards();
+      if (movingCards.length === 1 && canMoveToFoundation(movingCards[0], fIdx)) {
+        pushHistory();
+        executeMove(state.selected, { target: 'foundation', col: fIdx });
+      } else {
+        SoundFX.playError();
+        state.selected = null;
+        renderAll();
+      }
+    }
+
+    function handleEmptyTableauClick(colIdx) {
+      if (state.autoCompleting || state.won || !state.selected) return;
+      const movingCards = getSelectedCards();
+      if (movingCards.length > 0 && canMoveToTableau(movingCards[0], colIdx)) {
+        pushHistory();
+        executeMove(state.selected, { target: 'tableau', col: colIdx });
+      } else {
+        SoundFX.playError();
+        state.selected = null;
+        renderAll();
+      }
+    }
+
+    // ==================== ヒント・自動安全組札送り・自動クリア ====================
+    function showHint() {
+      if (state.autoCompleting || state.won) return;
+
+      // 1. 場札の表カード -> 組札
+      for (let c = 0; c < 7; c++) {
+        const pile = state.tableau[c];
+        if (pile.length > 0) {
+          const top = pile[pile.length - 1];
+          if (canMoveToFoundation(top, top.suit)) {
+            state.hintTarget = { source: 'tableau', col: c, index: pile.length - 1 };
+            updateStatusGuide(`💡 ヒント：${SUITS[top.suit].symbol}${RANK_LABELS[top.rank]} を右上の組札へ移動できます！`);
+            SoundFX.playCardSlide();
+            renderAll();
+            return;
+          }
+        }
+      }
+
+      // 2. めくり札 -> 組札
+      if (state.waste.length > 0) {
+        const wTop = state.waste[state.waste.length - 1];
+        if (canMoveToFoundation(wTop, wTop.suit)) {
+          state.hintTarget = { source: 'waste', col: -1, index: state.waste.length - 1 };
+          updateStatusGuide(`💡 ヒント：めくり札の ${SUITS[wTop.suit].symbol}${RANK_LABELS[wTop.rank]} を組札へ移動できます！`);
+          SoundFX.playCardSlide();
+          renderAll();
+          return;
+        }
+      }
+
+      // 3. 場札（裏札をめくれる移動やKの空列移動） -> 場札
+      for (let c = 0; c < 7; c++) {
+        const pile = state.tableau[c];
+        for (let i = 0; i < pile.length; i++) {
+          if (!pile[i].faceUp) continue;
+          // すでに別の表カードに繋がっている中間カードはスキップ（意味のある移動を優先）
+          if (i > 0 && pile[i - 1].faceUp) continue;
+          if (i === 0 && pile[i].rank === 13) continue; // すでに空列の頭にあるKは動かさない
+
+          for (let dest = 0; dest < 7; dest++) {
+            if (dest === c) continue;
+            if (canMoveToTableau(pile[i], dest)) {
+              state.hintTarget = { source: 'tableau', col: c, index: i };
+              updateStatusGuide(`💡 ヒント：${SUITS[pile[i].suit].symbol}${RANK_LABELS[pile[i].rank]} を ${dest + 1}列目へ移動できます！`);
+              SoundFX.playCardSlide();
+              renderAll();
+              return;
+            }
+          }
+        }
+      }
+
+      // 4. めくり札 -> 場札
+      if (state.waste.length > 0) {
+        const wTop = state.waste[state.waste.length - 1];
+        for (let dest = 0; dest < 7; dest++) {
+          if (canMoveToTableau(wTop, dest)) {
+            state.hintTarget = { source: 'waste', col: -1, index: state.waste.length - 1 };
+            updateStatusGuide(`💡 ヒント：めくり札の ${SUITS[wTop.suit].symbol}${RANK_LABELS[wTop.rank]} を場札へ移動できます！`);
+            SoundFX.playCardSlide();
+            renderAll();
+            return;
+          }
+        }
+      }
+
+      // 5. 山札を引く提案
+      if (state.stock.length > 0 || state.waste.length > 0) {
+        state.hintTarget = { source: 'stock', col: -1, index: -1 };
+        updateStatusGuide('💡 ヒント：左上の山札をタップして次のカードをめくりましょう！');
+        SoundFX.playCardSlide();
+        renderAll();
+      } else {
+        updateStatusGuide('これ以上動かせる手が見つかりません。「↩ 戻す」か「🔄 やり直し」をお試しください。');
+        SoundFX.playError();
+      }
+    }
+
+    function canAutoCompleteNow() {
+      if (state.stock.length > 0 || state.waste.length > 0) return false;
+      for (let c = 0; c < 7; c++) {
+        for (const card of state.tableau[c]) {
+          if (!card.faceUp) return false;
+        }
+      }
+      return true;
+    }
+
+    function checkGameProgress() {
+      // クリア判定（組札4つすべて13枚）
+      const totalFoundation = state.foundations.reduce((sum, f) => sum + f.length, 0);
+      if (totalFoundation === 52) {
+        triggerVictory();
+        return;
+      }
+
+      // すべてのカードが表向き＆山札ゼロなら「自動で揃える」ボタン表示
+      if (canAutoCompleteNow() && !state.autoCompleting) {
+        document.getElementById('btn-auto-complete').classList.remove('hidden');
+        updateStatusGuide('✨ すべてのカードが表になりました！「✨ 自動で揃える！」を押すと一気にクリアできます！');
+        if (config.autoFoundation) {
+          runAutoComplete();
+        }
+      }
+    }
+
+    function runAutoComplete() {
+      if (state.autoCompleting || state.won) return;
+      state.autoCompleting = true;
+      state.selected = null;
+      document.getElementById('btn-auto-complete').classList.add('hidden');
+      updateStatusGuide('✨ 組札へ自動でカードを揃えています...');
+
+      const step = () => {
+        if (state.won) return;
+        let moved = false;
+
+        for (let c = 0; c < 7; c++) {
+          const pile = state.tableau[c];
+          if (pile.length > 0) {
+            const top = pile[pile.length - 1];
+            if (canMoveToFoundation(top, top.suit)) {
+              pile.pop();
+              state.foundations[top.suit].push(top);
+              state.score += 15;
+              state.moves++;
+              SoundFX.playFoundationChime(top.rank);
+              moved = true;
+              break;
+            }
+          }
+        }
+
+        renderAll();
+
+        const total = state.foundations.reduce((s, f) => s + f.length, 0);
+        if (total === 52) {
+          state.autoCompleting = false;
+          triggerVictory();
+          return;
+        }
+
+        if (moved) {
+          setTimeout(step, 85);
+        } else {
+          state.autoCompleting = false;
+        }
+      };
+
+      setTimeout(step, 100);
+    }
+
+    function triggerVictory() {
+      if (state.won) return;
+      state.won = true;
+      if (state.timerId) clearInterval(state.timerId);
+
+      // タイムボーナス加算
+      const timeBonus = Math.max(0, 600 - state.seconds * 2);
+      state.score += timeBonus;
+      renderAll();
+
+      saveWinRecord(state.seconds);
+      SoundFX.playWinFanfare();
+      spawnConfetti();
+
+      document.getElementById('win-score').textContent = state.score;
+      document.getElementById('win-time').textContent = formatTime(state.seconds);
+      document.getElementById('win-moves').textContent = state.moves;
+
+      setTimeout(() => {
+        document.getElementById('win-modal').classList.remove('hidden');
+      }, 450);
+    }
+
+    function spawnConfetti() {
+      const colors = ['#fbbf24', '#34d399', '#f43f5e', '#38bdf8', '#a78bfa', '#ffffff'];
+      for (let i = 0; i < 65; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece rounded-sm';
+        piece.style.left = `${Math.random() * 100}vw`;
+        piece.style.width = `${6 + Math.random() * 7}px`;
+        piece.style.height = `${8 + Math.random() * 10}px`;
+        piece.style.backgroundColor = colors[i % colors.length];
+        piece.style.animationDuration = `${2.2 + Math.random() * 2.2}s`;
+        piece.style.animationDelay = `${Math.random() * 0.6}s`;
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 4800);
+      }
+    }
+
+    function updateStatusGuide(text) {
+      document.getElementById('status-guide-bar').textContent = text;
+    }
+
+    // ==================== 描画エンジン ====================
+    function buildCardElement(card, isSelected, isHint) {
+      const suitObj = SUITS[card.suit];
+      const isRed = suitObj.color === 'red';
+      const colorClass = isRed ? 'text-rose-600' : 'text-stone-900';
+      const rankText = RANK_LABELS[card.rank];
+
+      const el = document.createElement('div');
+      el.className = `playing-card select-none ${colorClass} ${isSelected ? 'selected' : ''} ${isHint ? 'hint-glow' : ''}`;
+      if (card.justFlipped) el.classList.add('card-flip-anim');
+      if (card.justLanded) el.classList.add('card-land-anim');
+
+      el.innerHTML = `
+        <div class="absolute top-1 left-1.5 flex flex-col items-center leading-none font-black">
+          <span class="text-xs sm:text-base tracking-tighter">${rankText}</span>
+          <span class="text-[11px] sm:text-sm -mt-0.5">${suitObj.symbol}</span>
+        </div>
+        <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+          <span class="text-2xl sm:text-4xl font-black opacity-90">${suitObj.symbol}</span>
+        </div>
+        <div class="absolute bottom-1 right-1.5 flex flex-col items-center leading-none font-black rotate-180">
+          <span class="text-xs sm:text-base tracking-tighter">${rankText}</span>
+          <span class="text-[11px] sm:text-sm -mt-0.5">${suitObj.symbol}</span>
+        </div>
+      `;
+      return el;
+    }
+
+    function renderAll() {
+      document.getElementById('stat-score').textContent = state.score;
+      document.getElementById('stat-moves').textContent = state.moves;
+      document.getElementById('btn-undo').disabled = (state.history.length === 0 || state.autoCompleting);
+
+      const selectedCards = getSelectedCards();
+      const leadCard = selectedCards.length > 0 ? selectedCards[0] : null;
+
+      // 1. 山札 (Stock)
+      const stockSlot = document.getElementById('stock-slot');
+      stockSlot.innerHTML = '';
+      stockSlot.classList.toggle('hint-glow', state.hintTarget && state.hintTarget.source === 'stock');
+      if (state.stock.length > 0) {
+        const back = document.createElement('div');
+        back.className = 'card-back w-full h-full flex items-center justify-center';
+        back.innerHTML = `<span class="relative z-10 text-amber-200/90 font-black text-base sm:text-xl drop-shadow">♠♥</span>`;
+        stockSlot.appendChild(back);
+      } else {
+        stockSlot.innerHTML = `<span class="text-amber-200/70 font-black text-xl sm:text-2xl">↻</span>`;
+      }
+      document.getElementById('stock-count-label').textContent = `山札 ${state.stock.length}`;
+
+      // 2. めくり札 (Waste)
+      const wasteSlot = document.getElementById('waste-slot');
+      wasteSlot.innerHTML = '';
+      if (state.waste.length > 0) {
+        const showCount = config.drawCount === 3 ? Math.min(3, state.waste.length) : 1;
+        const startIdx = state.waste.length - showCount;
+        for (let i = startIdx; i < state.waste.length; i++) {
+          const card = state.waste[i];
+          const isTop = (i === state.waste.length - 1);
+          const isSel = isTop && state.selected && state.selected.source === 'waste';
+          const isHint = isTop && state.hintTarget && state.hintTarget.source === 'waste';
+          const cardEl = buildCardElement(card, isSel, isHint);
+          cardEl.style.position = 'absolute';
+          cardEl.style.inset = '0';
+          if (config.drawCount === 3) {
+            const offset = (i - startIdx) * 12;
+            cardEl.style.transform = isSel
+              ? `translate(${offset}px, -8px) scale(1.03)`
+              : `translateX(${offset}px)`;
+          }
+          if (isTop) {
+            cardEl.onclick = (e) => handleCardClick('waste', -1, i, e);
+            cardEl.ondblclick = (e) => handleDoubleClick('waste', -1, i, e);
+          } else {
+            cardEl.style.pointerEvents = 'none';
+          }
+          wasteSlot.appendChild(cardEl);
+        }
+      }
+
+      // 3. 組札 4つ (Foundations)
+      for (let f = 0; f < 4; f++) {
+        const fSlot = document.getElementById(`foundation-${f}`);
+        fSlot.innerHTML = '';
+        const canDrop = leadCard && selectedCards.length === 1 && canMoveToFoundation(leadCard, f);
+        fSlot.classList.toggle('valid-drop', Boolean(canDrop));
+
+        const pile = state.foundations[f];
+        if (pile.length === 0) {
+          const suitObj = SUITS[f];
+          fSlot.innerHTML = `<span class="text-2xl sm:text-3xl font-black ${suitObj.color === 'red' ? 'text-rose-300/35' : 'text-emerald-100/30'}">${suitObj.symbol}</span>`;
+        } else {
+          const topIdx = pile.length - 1;
+          const topCard = pile[topIdx];
+          const isSel = state.selected && state.selected.source === 'foundation' && state.selected.col === f;
+          const cardEl = buildCardElement(topCard, isSel, false);
+          cardEl.style.position = 'absolute';
+          cardEl.style.inset = '0';
+          cardEl.onclick = (e) => handleCardClick('foundation', f, topIdx, e);
+          fSlot.appendChild(cardEl);
+        }
+      }
+
+      // 4. 場札 7列 (Tableau)
+      const isMobile = window.innerWidth < 640;
+      for (let c = 0; c < 7; c++) {
+        const colEl = document.getElementById(`tableau-${c}`);
+        colEl.innerHTML = '';
+        const pile = state.tableau[c];
+
+        // 空列スロット
+        const emptySlot = document.createElement('div');
+        emptySlot.className = 'card-slot w-full aspect-[2.5/3.5] max-w-[92px] flex items-center justify-center cursor-pointer';
+        if (pile.length === 0 && leadCard && canMoveToTableau(leadCard, c)) {
+          emptySlot.classList.add('valid-drop');
+        }
+        emptySlot.onclick = () => handleEmptyTableauClick(c);
+        if (pile.length === 0) {
+          emptySlot.innerHTML = `<span class="text-xs sm:text-sm font-black text-emerald-100/25">K</span>`;
+        }
+        colEl.appendChild(emptySlot);
+
+        // 重ね間隔の自動調整
+        const faceDownStep = isMobile ? 9 : 13;
+        const faceUpStep = pile.length > 10 ? (isMobile ? 16 : 22) : (isMobile ? 21 : 28);
+        let currentTop = 0;
+
+        pile.forEach((card, idx) => {
+          const isTop = (idx === pile.length - 1);
+          const isSel = state.selected && state.selected.source === 'tableau' && state.selected.col === c && idx >= state.selected.index;
+          const isHint = state.hintTarget && state.hintTarget.source === 'tableau' && state.hintTarget.col === c && idx >= state.hintTarget.index;
+
+          let cardEl;
+          if (!card.faceUp) {
+            cardEl = document.createElement('div');
+            cardEl.className = 'card-back w-full aspect-[2.5/3.5] max-w-[92px]';
+          } else {
+            cardEl = buildCardElement(card, isSel, isHint);
+            cardEl.classList.add('w-full', 'aspect-[2.5/3.5]', 'max-w-[92px]');
+            if (isTop && leadCard && !(state.selected && state.selected.source === 'tableau' && state.selected.col === c) && canMoveToTableau(leadCard, c)) {
+              cardEl.classList.add('ring-2', 'ring-amber-400');
+            }
+            cardEl.onclick = (e) => handleCardClick('tableau', c, idx, e);
+            cardEl.ondblclick = (e) => handleDoubleClick('tableau', c, idx, e);
+          }
+
+          cardEl.style.position = 'absolute';
+          cardEl.style.top = `${currentTop}px`;
+          cardEl.style.zIndex = `${idx + 2}`;
+          colEl.appendChild(cardEl);
+
+          currentTop += card.faceUp ? faceUpStep : faceDownStep;
+        });
+      }
+    }
+
+    window.addEventListener('resize', () => {
+      if (!document.getElementById('game-screen').classList.contains('hidden')) {
+        renderAll();
+      }
+    });
+
+    // 初期表示更新
+    updateBestRecordDisplay();
+  </script>
+</body>
+</html>
